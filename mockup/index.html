@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>mEmerytura — Prototyp mObywatel Challenge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="phone" id="app">
+    <!-- Dynamic Island & Status Bar (port 1:1 z mobywatel-ai, licencja MIT) -->
+    <div class="island" aria-hidden="true"></div>
+    <div class="status">
+      <span id="clock">17:29</span>
+      <span class="sig" aria-hidden="true">
+        <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor">
+          <rect x="0" y="7" width="3" height="4" rx=".8"/>
+          <rect x="4.6" y="4.8" width="3" height="6.2" rx=".8"/>
+          <rect x="9.2" y="2.4" width="3" height="8.6" rx=".8"/>
+          <rect x="13.8" y="0" width="3" height="11" rx=".8"/>
+        </svg>
+        <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor">
+          <path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.1-1.2A10.3 10.3 0 0 0 8 .5 10.3 10.3 0 0 0 .9 3.4L2 4.6a8.6 8.6 0 0 1 6-2.4Zm0 3.4c1.4 0 2.6.5 3.6 1.4l1.1-1.2A6.9 6.9 0 0 0 8 3.9a6.9 6.9 0 0 0-4.7 1.9L4.4 7A5.2 5.2 0 0 1 8 5.6Zm0 3.3a1.6 1.6 0 0 1 1.2.5L8 10.6 6.8 9.4A1.6 1.6 0 0 1 8 8.9Z"/>
+        </svg>
+        <i class="bat"></i>
+      </span>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- GŁÓWNY EKRAN APLIKACJI -->
+    <div class="main-layer" id="mainLayer">
+      <header class="top" id="top">
+        <span class="emblem-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+            <rect width="24" height="24" rx="6" fill="#DC143C"/>
+            <path d="M7 12.5c0-3 2.2-5.5 5-5.5s5 2.5 5 5.5v4H7v-4Z" fill="#fff"/>
+            <circle cx="12" cy="12" r="2" fill="#DC143C"/>
+          </svg>
+        </span>
+        <button class="title-btn" id="personaMenuBtn" type="button" aria-haspopup="true" aria-expanded="false">
+          <span id="screenTitle">Usługi</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></svg>
+        </button>
+        <span class="sp"></span>
+        <button class="ico" id="notifBtn" type="button" aria-label="Powiadomienia">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 1.5H5zM10 20.5a2 2 0 0 0 4 0"/></svg>
+          <span class="dot" id="notifDot"></span>
+        </button>
+      </header>
+
+      <!-- Zakładka: USŁUGI -->
+      <div class="tab-view active" id="tab-uslugi">
+        <div class="sec-label">Opłaty i podatki</div>
+        <div class="svc-group">
+          <button class="svc-row" id="openEmeryturaBtn" type="button">
+            <span class="svc-ico svc-ico-emerytura" aria-hidden="true">
+              <!-- Minimalistyczna dłoń z profilu z lewitującym nad nią kalendarzem -->
+              <svg viewBox="0 0 40 40" width="28" height="28" fill="none">
+                <rect x="13" y="5.5" width="16" height="12.5" rx="2.8" stroke="currentColor" stroke-width="1.9"/>
+                <path d="M13 10.2h16" stroke="currentColor" stroke-width="1.7"/>
+                <path d="M17.5 3.8v2.8M24.5 3.8v2.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                <circle cx="17.5" cy="14" r="1.15" fill="#DC143C"/>
+                <circle cx="21" cy="14" r="1.15" fill="currentColor"/>
+                <circle cx="24.5" cy="14" r="1.15" fill="currentColor"/>
+                <path d="M5.5 28h6.5l3.5-2.1c1.1-.7 2.5-.7 3.6-.1l5.2 2.3c1.3.6 2.8.4 4-.4l3.5-2.1c1-.6 2.3-.2 2.7.9.4 1-.1 2.1-1 2.7l-5.6 3.6c-1.5 1-3.3 1.3-5.1 1.1l-9.2-1.4H5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M5.5 26v7.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="svc-text">
+              <strong>mEmerytura</strong>
+              <small>Symulacja świadczeń, OFE, III filar i wypłaty</small>
+            </span>
+            <svg class="row-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></svg>
+          </button>
+
+          <button class="svc-row" type="button" onclick="showToast('Usługa ePłatności — element pokazowy')">
+            <span class="svc-ico svc-ico-slate" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M3 10.5h18"/></svg>
+            </span>
+            <span class="svc-text">
+              <strong>ePłatności</strong>
+              <small>Podatki i opłaty lokalne</small>
+            </span>
+            <svg class="row-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></svg>
+          </button>
+        </div>
+
+        <div class="sec-label">Ochrona danych</div>
+        <div class="svc-group">
+          <button class="svc-row" type="button" onclick="showToast('Zastrzeż PESEL — element pokazowy')">
+            <span class="svc-ico svc-ico-purple" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 5.5 6v5c0 4.3 2.8 7.8 6.5 9.5 3.7-1.7 6.5-5.2 6.5-9.5V6z"/><rect x="9.5" y="10.5" width="5" height="4" rx="1"/></svg>
+            </span>
+            <span class="svc-text"><strong>Zastrzeż PESEL</strong></span>
+            <svg class="row-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></svg>
+          </button>
+
+          <button class="svc-row" type="button" onclick="showToast('Zastrzeż dokument — element pokazowy')">
+            <span class="svc-ico svc-ico-purple" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M8 10h8M8 14h5"/></svg>
+            </span>
+            <span class="svc-text"><strong>Zastrzeż dokument</strong></span>
+            <svg class="row-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></svg>
+          </button>
+        </div>
+
+        <div class="sec-label">Bezpieczeństwo</div>
+        <div class="svc-group">
+          <button class="svc-row" type="button" onclick="showToast('Bezpiecznie w sieci — element pokazowy')">
+            <span class="svc-ico svc-ico-red" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v4.5M12 16h.01"/></svg>
+            </span>
+            <span class="svc-text"><strong>Bezpiecznie w sieci</strong></span>
+            <svg class="row-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Zakładka: DOKUMENTY -->
+      <div class="tab-view" id="tab-dokumenty">
+        <div class="doc-stack">
+          <div class="doc-card doc-orange"><div class="doc-top"><span>Moje pojazdy</span><span class="doc-pill">CEPiK</span></div></div>
+          <div class="doc-card doc-green"><div class="doc-top"><span>mPrawo jazdy</span><span class="doc-pill">Kat. B</span></div></div>
+          <div class="doc-card doc-blue">
+            <div class="doc-top"><span>mDowód</span><span class="doc-pill">Ważny</span></div>
+            <div class="doc-holder">
+              <div class="doc-photo" id="docPhoto">MK</div>
+              <div>
+                <div class="doc-name" id="docName">MARTA KOWALSKA</div>
+                <div class="doc-pesel" id="docPesel">PESEL: 910714•••••</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="rsum" id="bannerOpenEmerytura" type="button">
+          <span class="rdot" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>
+          </span>
+          <span class="tx"><b>mEmerytura</b><small>Sprawdź prognozę i filary</small></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 6 6 6-6 6"/></svg>
+        </button>
+      </div>
+
+      <!-- Zakładka: POZOSTAŁE -->
+      <div class="tab-view" id="tab-inne">
+        <div class="empty-view">
+          <p id="otherTabTitle">Zakładka</p>
+          <span>Przejdź do <strong>Usług</strong>, aby otworzyć prototyp <strong>mEmerytura</strong>.</span>
+          <button class="btn-solid-sm" type="button" onclick="switchTab('uslugi')">Otwórz Usługi</button>
+        </div>
+      </div>
+
+      <!-- Dolna nawigacja -->
+      <nav class="bottom-nav" aria-label="Nawigacja główna">
+        <button class="nav-btn" data-tab="dokumenty" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></svg>
+          <span>Dokumenty</span>
+        </button>
+        <button class="nav-btn active" data-tab="uslugi" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>
+          <span>Usługi</span>
+        </button>
+        <button class="nav-btn" data-tab="qr" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM15 15h2v2h-2zM18 18h2v2h-2z"/></svg>
+          <span>Kod QR</span>
+        </button>
+        <button class="nav-btn" data-tab="szukaj" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+          <span>Szukaj</span>
+        </button>
+        <button class="nav-btn" data-tab="wiecej" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>
+          <span>Więcej</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- SHEET: ZGODA NA UDOSTĘPNIENIE DANYCH (1. wejście) -->
+    <section class="sheet" id="sheet-consent" aria-hidden="true">
+      <div class="safe-top"></div>
+      <div class="nav">
+        <button class="back" id="consentBackBtn" type="button" aria-label="Wróć do Usług">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></svg>
+          <span>Wróć</span>
+        </button>
+        <b>mEmerytura</b>
+        <span></span>
+      </div>
+
+      <div class="body consent-body">
+        <div class="consent-hero">
+          <div class="consent-emblem" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="46" height="46" fill="none">
+              <rect x="13" y="5.5" width="16" height="12.5" rx="2.8" stroke="#0052A5" stroke-width="1.85"/>
+              <path d="M13 10.2h16" stroke="#0052A5" stroke-width="1.65"/>
+              <path d="M17.5 3.8v2.8M24.5 3.8v2.8" stroke="#0052A5" stroke-width="1.85" stroke-linecap="round"/>
+              <circle cx="17.5" cy="14" r="1.15" fill="#DC143C"/>
+              <circle cx="21" cy="14" r="1.15" fill="#0052A5"/>
+              <circle cx="24.5" cy="14" r="1.15" fill="#0052A5"/>
+              <path d="M5.5 28h6.5l3.5-2.1c1.1-.7 2.5-.7 3.6-.1l5.2 2.3c1.3.6 2.8.4 4-.4l3.5-2.1c1-.6 2.3-.2 2.7.9.4 1-.1 2.1-1 2.7l-5.6 3.6c-1.5 1-3.3 1.3-5.1 1.1l-9.2-1.4H5.5" stroke="#0052A5" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M5.5 26v7.8" stroke="#0052A5" stroke-width="1.95" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h1 id="consentHeading">Udostępnij dane z ZUS</h1>
+          <p class="consent-lead" id="consentLead">Aby wyświetlić symulację przyszłej emerytury oraz informacje o Twoich świadczeniach, mObywatel potrzebuje Twojej zgody na pobranie danych z Zakładu Ubezpieczeń Społecznych (ZUS).</p>
+        </div>
+
+        <div class="consent-card">
+          <div class="consent-row">
+            <div class="c-ico-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20V10l7-5 7 5v10M9 20v-6h6v6"/></svg>
+            </div>
+            <div class="c-row-txt">
+              <strong id="consentSourceTitle">Źródło danych: ZUS</strong>
+              <p id="consentSourceDesc">Dane potwierdzone oficjalną pieczęcią elektroniczną właściwego organu.</p>
+            </div>
+          </div>
+          <div class="consent-row">
+            <div class="c-ico-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h6M8 17h4"/></svg>
+            </div>
+            <div class="c-row-txt">
+              <strong>Zakres przekazywanych danych</strong>
+              <p>Stan konta lub wysługa lat, okresy składkowe, status świadczenia i terminy wypłat.</p>
+            </div>
+          </div>
+          <div class="consent-row">
+            <div class="c-ico-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 5.5 6v5c0 4.3 2.8 7.8 6.5 9.5 3.7-1.7 6.5-5.2 6.5-9.5V6z"/><path d="m9.2 12 2 2 3.6-3.8"/></svg>
+            </div>
+            <div class="c-row-txt">
+              <strong>Bezpieczne pobieranie na bieżąco</strong>
+              <p>Dane nie są trwale zapisywane na serwerach mObywatela. Przekazanie wymaga Face ID lub PIN-u.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nota prawna RODO zawsze widoczna -->
+        <div class="rodo-box">
+          <strong>Nota prawna i RODO</strong>
+          <p id="consentRodoText">Administratorem danych jest Minister Cyfryzacji (w zakresie aplikacji mObywatel) oraz właściwy organ emerytalny (ZUS, KRUS, ZER MSWiA, WBE lub BESW). Udostępnienie danych odbywa się na podstawie Twojej dobrowolnej zgody (art. 6 ust. 1 lit. a RODO) wyłącznie w celach informacyjnych i symulacyjnych. Zgodę możesz cofnąć w dowolnym momencie. Wyliczenie ma charakter orientacyjny.</p>
+        </div>
+      </div>
+
+      <div class="consent-foot">
+        <button class="qbtn blue wide" id="consentShareBtn" type="button">Udostępnij</button>
+      </div>
+    </section>
+
+    <!-- SHEET: DASHBOARD mEmerytura -->
+    <section class="sheet" id="sheet-emerytura" aria-hidden="true">
+      <div class="safe-top"></div>
+      <div class="nav">
+        <button class="back" id="emeryturaBackBtn" type="button" aria-label="Wróć do Usług">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></svg>
+          <span>Wróć</span>
+        </button>
+        <button class="nav-title-drop" id="emeryturaPersonaBtn" type="button">
+          <b>mEmerytura</b>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></svg>
+        </button>
+        <span></span>
+      </div>
+
+      <div class="body dash-body" id="emeryturaContent"></div>
+
+      <!-- Mniejszy prostokątny kafelek '+ Dodaj produkt' w prawym dolnym rogu -->
+      <button class="fab-add" id="fabAddProduct" type="button">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        <span>Dodaj produkt</span>
+      </button>
+
+      <!-- Pasek czatu u dołu -->
+      <div class="composer">
+        <button class="bar" id="openAiBtn" type="button">
+          <span class="bar-ph">Zapytaj asystenta o emeryturę...</span>
+          <span class="send" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SHEET: ODDZIELNY EKRAN WYJĄTKU (Kacper — nieletni, bez '+ Dodaj produkt') -->
+    <section class="sheet" id="sheet-error" aria-hidden="true">
+      <div class="safe-top"></div>
+      <div class="nav">
+        <button class="back" id="errorBackBtn" type="button" aria-label="Wróć do Usług">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></svg>
+          <span>Wróć</span>
+        </button>
+        <button class="nav-title-drop" id="errorPersonaBtn" type="button">
+          <b>mEmerytura</b>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></svg>
+        </button>
+        <span></span>
+      </div>
+
+      <div class="body error-center">
+        <div class="bigerr" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+            <path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>
+          </svg>
+        </div>
+        <h2>Nie mogliśmy pozyskać twoich danych.</h2>
+        <p id="errorReasonText">Na Twoim koncie w ZUS nie odnotowano jeszcze składek emerytalnych.</p>
+        <button class="qbtn ghost" type="button" id="errorReturnBtn">Wróć do Usług</button>
+      </div>
+    </section>
+
+    <!-- QRX: PRZEKIEROWANIE DO FIRMY / SUKCES / BŁĄD AUTORYZACJI -->
+    <section class="qrx" id="qrx-ext" aria-hidden="true">
+      <div class="qtop">
+        <button class="qclose" id="extCloseBtn" type="button" aria-label="Zamknij">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <b id="extTitle">Autoryzacja</b>
+        <span></span>
+      </div>
+      <div class="qbody" id="extBody"></div>
+    </section>
+
+    <!-- QRX: PEŁNOEKRANOWE POWIADOMIENIE (neutralny przekaz + dopracowana minimalistyczna ilustracja) -->
+    <section class="qrx promo-qrx" id="qrx-promo" aria-hidden="true">
+      <div class="promo-wrap">
+        <div class="promo-art" aria-hidden="true">
+          <!-- Dopracowana minimalistyczna ilustracja: pani przy biurku w jasnym biurze patrząca na kalendarz -->
+          <svg viewBox="0 0 300 220" width="286" height="210" fill="none">
+            <!-- Powietrzna aureola tła -->
+            <circle cx="152" cy="108" r="88" fill="#F1F5FC"/>
+            <ellipse cx="152" cy="186" rx="112" ry="7" fill="#E6ECF5"/>
+
+            <!-- Minimalistyczne okno biurowe w tle (lewa strona) -->
+            <rect x="40" y="34" width="56" height="72" rx="10" fill="#FFFFFF" stroke="#D8E2F0" stroke-width="1.5"/>
+            <path d="M68 34v72M40 70h56" stroke="#E5ECF6" stroke-width="1.3"/>
+            <path d="M48 48l12-8M48 58l16-10" stroke="#E8F0FC" stroke-width="2" stroke-linecap="round"/>
+
+            <!-- Wiszący minimalistyczny kalendarz (główny punkt wzroku, prawa góra) -->
+            <g>
+              <rect x="176" y="30" width="74" height="68" rx="13" fill="#FFFFFF" stroke="#0052A5" stroke-width="1.9"/>
+              <path d="M176 50h74" stroke="#0052A5" stroke-width="1.6"/>
+              <path d="M196 23v12M230 23v12" stroke="#0052A5" stroke-width="2" stroke-linecap="round"/>
+              <!-- Delikatna siatka kalendarza -->
+              <rect x="188" y="60" width="8" height="6" rx="2" fill="#E2E8F0"/>
+              <rect x="202" y="60" width="8" height="6" rx="2" fill="#E2E8F0"/>
+              <rect x="216" y="60" width="8" height="6" rx="2" fill="#E2E8F0"/>
+              <rect x="230" y="60" width="8" height="6" rx="2" fill="#DC143C"/>
+              <rect x="188" y="72" width="8" height="6" rx="2" fill="#E2E8F0"/>
+              <rect x="202" y="72" width="8" height="6" rx="2" fill="#0052A5"/>
+              <rect x="216" y="72" width="8" height="6" rx="2" fill="#E2E8F0"/>
+              <rect x="230" y="72" width="8" height="6" rx="2" fill="#E2E8F0"/>
+              <rect x="188" y="84" width="22" height="5" rx="2.5" fill="#EAF2FC"/>
+            </g>
+
+            <!-- Subtelny kierunek spojrzenia ku przyszłości / kalendarzowi -->
+            <path d="M144 82c9-5 17-8 26-9" stroke="#93B4DC" stroke-width="1.5" stroke-dasharray="2.5 4.5" stroke-linecap="round"/>
+
+            <!-- Minimalistyczna roślina na biurku (prawa krawędź) -->
+            <path d="M236 156v-16" stroke="#0F766E" stroke-width="1.7" stroke-linecap="round"/>
+            <path d="M236 149c-8-2-11-8-9-13 6 0 10 5 9 13Z" fill="#D5EFEA" stroke="#0F766E" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M236 144c7-3 10-9 8-14-6 1-9 6-8 14Z" fill="#D5EFEA" stroke="#0F766E" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M227 156h18l-2.5 18h-13L227 156Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.6" stroke-linejoin="round"/>
+
+            <!-- Minimalistyczny laptop na biurku -->
+            <path d="M168 174l9-32h34l-9 32h-34Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M158 174h48" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+
+            <!-- Minimalistyczna sylwetka pani przy biurku (czyste proporcje, profil ku kalendarzowi) -->
+            <!-- Oparcie krzesła -->
+            <path d="M74 128c-3 16-3 32 0 46" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+            <!-- Kok i włosy -->
+            <circle cx="96" cy="74" r="8.5" fill="#1E293B"/>
+            <path d="M101 66c8-6 21-4 25 6-5-3-13-4-22 1l-3-7Z" fill="#1E293B"/>
+            <!-- Głowa (elegancki czysty profil) -->
+            <circle cx="114" cy="80" r="14.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.9"/>
+            <circle cx="122" cy="78.5" r="1.35" fill="#1E293B"/>
+            <path d="M121 85.5c2 .6 3.5.3 4.8-.6" stroke="#1E293B" stroke-width="1.4" stroke-linecap="round"/>
+            <!-- Szyja -->
+            <path d="M111 94v9M118 94v9" stroke="#1E293B" stroke-width="1.7" stroke-linecap="round"/>
+            <!-- Sylwetka / marynarka biurowa -->
+            <path d="M86 174l8-51c2.5-13 11.5-21 23-21 11.5 0 19.5 7.5 22 20l6 52H86Z" fill="#0052A5"/>
+            <!-- Biały kołnierzyk -->
+            <path d="M108 102l7 14 7-14" fill="#FFFFFF"/>
+            <!-- Ramię i dłoń spoczywająca przy laptopie -->
+            <path d="M126 122l11 32 24 14" stroke="#1E293B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M126 122l11 32" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" opacity=".35"/>
+
+            <!-- Linia blatu biurka -->
+            <path d="M36 174h228" stroke="#1E293B" stroke-width="2.1" stroke-linecap="round"/>
+            <path d="M56 174v12M244 174v12" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="promo-copy">
+          <h1>Wszystkie filary emerytalne w jednym miejscu</h1>
+          <p>Oprócz podstawowego zabezpieczenia w I filarze możesz budować dodatkowe oszczędności w ramach <strong>II filaru (OFE)</strong> oraz dobrowolnego <strong>III filaru (IKE, IKZE, OIPE, PPK, PPE)</strong>. Sprawdź swoje możliwości w usłudze mEmerytura.</p>
+        </div>
+
+        <div class="promo-actions">
+          <button class="promo-btn-outline" id="promoGoBtn" type="button">Przejdź do mEmerytura</button>
+          <button class="promo-btn-close" id="promoCloseBtn" type="button">Zamknij</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU PERSON ROZWIJANE Z GÓRY (6 osób w symetrycznej siatce 3x2) -->
+    <div class="lmenu" id="personaMenu">
+      <div class="scrim" onclick="closePersonaMenu()"></div>
+      <div class="panel" role="menu" aria-label="Osoba w pokazie">
+        <div class="mh">Osoba w pokazie</div>
+        <div class="mo" id="personaList"></div>
+        <div class="m-actions">
+          <button class="m-act-btn" id="showPromoMenuBtn" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 1.5H5zM10 20.5a2 2 0 0 0 4 0"/></svg>
+            <span>Pokaż powiadomienie o filarach</span>
+          </button>
+          <button class="m-act-btn" id="resetConsentBtn" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            <span>Pokaż ponownie ekran zgody</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM SHEET: SCA (Face ID / PIN) -->
+    <div class="todo" id="scaSheet" aria-hidden="true">
+      <div class="scrim" onclick="cancelSca()"></div>
+      <div class="tpanel">
+        <div class="grab"></div>
+        <div class="th">
+          <h2>Potwierdź tożsamość</h2>
+          <button class="tx-close" type="button" onclick="cancelSca()" aria-label="Zamknij">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <p class="sca-ctx" id="scaContext">Udostępnienie danych</p>
+        <div class="sca-seg">
+          <button class="seg-btn active" id="scaTabBio" type="button" onclick="setScaMode('bio')">Face ID / Biometria</button>
+          <button class="seg-btn" id="scaTabPin" type="button" onclick="setScaMode('pin')">PIN mObywatela</button>
+        </div>
+        <div id="scaBioView" class="sca-bio">
+          <button class="qbtn blue wide" type="button" onclick="triggerFaceIdOverlay()">Potwierdź przez Face ID</button>
+        </div>
+        <div id="scaPinView" class="sca-pin" hidden>
+          <div class="pin-dots" id="pinDots"><i></i><i></i><i></i><i></i></div>
+          <p class="sca-hint">Wpisz dowolny 4-cyfrowy PIN</p>
+          <div class="pin-pad">
+            <button type="button" onclick="pinPress('1')">1</button>
+            <button type="button" onclick="pinPress('2')">2</button>
+            <button type="button" onclick="pinPress('3')">3</button>
+            <button type="button" onclick="pinPress('4')">4</button>
+            <button type="button" onclick="pinPress('5')">5</button>
+            <button type="button" onclick="pinPress('6')">6</button>
+            <button type="button" onclick="pinPress('7')">7</button>
+            <button type="button" onclick="pinPress('8')">8</button>
+            <button type="button" onclick="pinPress('9')">9</button>
+            <button type="button" class="pin-blank" disabled></button>
+            <button type="button" onclick="pinPress('0')">0</button>
+            <button type="button" onclick="pinBack()" aria-label="Usuń">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 6H9l-6 6 6 6h12a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1z"/><path d="m13 10 4 4M17 10l-4 4"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ORYGINALNA NAKŁADKA FACE ID (port 1:1 .auth z mobywatel-ai) -->
+    <div class="auth" id="faceid" aria-hidden="true">
+      <div class="box">
+        <svg class="face" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 6H9a3 3 0 0 0-3 3v5M34 6h5a3 3 0 0 1 3 3v5M14 42H9a3 3 0 0 1-3-3v-5M34 42h5a3 3 0 0 0 3-3v-5"/>
+          <path d="M17 18v3M31 18v3M24 18v7h-2M17 30c2 2.4 5 3.4 7 3.4s5-1 7-3.4"/>
+        </svg>
+        <svg class="ok" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="24" cy="24" r="17"/>
+          <path d="m16 24.5 5.5 5.5 11-12"/>
+        </svg>
+        <span id="faceLabel">Face ID</span>
+      </div>
+    </div>
+
+    <!-- BOTTOM SHEET: DODAJ PRODUKT -->
+    <div class="todo" id="addSheet" aria-hidden="true">
+      <div class="scrim" onclick="closeAddModal()"></div>
+      <div class="tpanel">
+        <div class="grab"></div>
+        <div class="th">
+          <button class="tx-close" id="addBackBtn" type="button" hidden onclick="addStepBack()" aria-label="Wstecz">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <h2 id="addModalTitle">Dodaj produkt</h2>
+          <button class="tx-close" type="button" onclick="closeAddModal()" aria-label="Zamknij">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <div class="add-scroll" id="addModalBody"></div>
+      </div>
+    </div>
+
+    <!-- BOTTOM SHEET: ZARZĄDZAJ PRODUKTAMI (usuwanie II i III filaru) -->
+    <div class="todo" id="manageSheet" aria-hidden="true">
+      <div class="scrim" onclick="closeManageModal()"></div>
+      <div class="tpanel">
+        <div class="grab"></div>
+        <div class="th">
+          <h2>Zarządzaj produktami</h2>
+          <button class="tx-close" type="button" onclick="closeManageModal()" aria-label="Zamknij">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <div class="add-scroll" id="manageModalBody"></div>
+      </div>
+    </div>
+
+    <!-- BOTTOM SHEET: INFORMACJA O UPRAWNIENIU SZCZEGÓLNYM -->
+    <div class="todo" id="infoSheet" aria-hidden="true">
+      <div class="scrim" onclick="closeInfoModal()"></div>
+      <div class="tpanel">
+        <div class="grab"></div>
+        <div class="th">
+          <h2 id="infoModalTitle">Uprawnienie szczególne</h2>
+          <button class="tx-close" type="button" onclick="closeInfoModal()" aria-label="Zamknij">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <div class="info-modal-body" id="infoModalBody"></div>
+        <button class="qbtn blue wide" type="button" onclick="closeInfoModal()">Rozumiem</button>
+      </div>
+    </div>
+
+    <!-- BOTTOM SHEET: ASYSTENT AI -->
+    <div class="todo" id="aiSheet" aria-hidden="true">
+      <div class="scrim" onclick="closeAiModal()"></div>
+      <div class="tpanel ai-tpanel">
+        <div class="grab"></div>
+        <div class="th">
+          <div>
+            <h2>Asystent mEmerytura</h2>
+            <span class="ai-sub">Pomoc w sprawach emerytalnych</span>
+          </div>
+          <button class="tx-close" type="button" onclick="closeAiModal()" aria-label="Zamknij">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <div class="ai-msgs" id="aiMsgs"></div>
+        <div class="chips" id="aiChips"></div>
+        <form class="bar ai-bar" id="aiForm">
+          <input id="aiInput" type="text" placeholder="Zadaj pytanie o emeryturę..." autocomplete="off">
+          <button class="send" type="submit" aria-label="Wyślij">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="homebar" aria-hidden="true"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

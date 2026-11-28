@@ -1,0 +1,11 @@
+services:
+  mobywatel-emerytury:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    ports:
+      - "127.0.0.1:8791:8791"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
