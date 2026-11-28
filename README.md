@@ -150,6 +150,7 @@ mobywatel-emerytury/
 │   ├── style.css         # Styl i przejścia oparte na wzorcu mobywatel-ai
 │   └── app.js            # Logika interfejsu, stany ekranów i kalkulacja w czasie rzeczywistym
 ├── showcase_img/         # Zrzuty ekranu prototypu osadzone w README.md
+├── LICENSE               # Licencja MIT (wraz z notą praw autorskich mobywatel-ai)
 ├── Dockerfile
 ├── docker-compose.yml
 └── .env.example
@@ -159,4 +160,6 @@ mobywatel-emerytury/
 
 ## Licencja
 
-Kod prototypu udostępniany jest na licencji **MIT** (z wykorzystaniem elementów warstwy stylów i przejść projektu bazowego `mobywatel-ai` na licencji MIT). Wszystkie ikony i ilustracje SVG zostały przygotowane odrębnie na potrzeby prototypu.
+Kod prototypu udostępniany jest na licencji **MIT** — pełny tekst znajduje się w pliku [LICENSE](LICENSE). Projekt wykorzystuje wybrane elementy warstwy stylów i przejść z projektu bazowego `mobywatel-ai` (Copyright © 2026 Janusz Cieszyński, licencja MIT). Wszystkie ikony i ilustracje SVG zostały przygotowane odrębnie na potrzeby prototypu.
+
+Licencja MIT nie obejmuje nazw, oznaczeń i znaków towarowych aplikacji **mObywatel**, instytucji publicznych (m.in. ZUS, KRUS, ZER MSWiA, WBE, BESW) ani instytucji finansowych wymienionych wyłącznie w celach demonstracyjnych.
