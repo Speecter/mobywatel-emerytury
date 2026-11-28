@@ -21,6 +21,45 @@ Celem projektu jest udostępnienie obywatelom prostego, spójnego widoku przysz�
 
 ---
 
+## Podgląd interfejsu
+
+### 1. Wejście do usługi z ekranu Usługi
+Nowa pozycja **mEmerytura** dostępna bezpośrednio w zakładce *Usługi* (kategoria *Opłaty i podatki*).
+
+![Ekran Usługi z ikoną mEmerytury](showcase_img/Zrzut%20ekranu%202026-11-28%20221512.png)
+
+### 2. Ekran początkowy przy pierwszym wejściu i zgoda RODO
+Przy pierwszym uruchomieniu usługi użytkownik widzi zakres przekazywanych danych, informację o źródle danych I filaru oraz notę prawną RODO przed wyrażeniem zgody.
+
+![Ekran początkowy zgody przy pierwszym wejściu do mEmerytury](showcase_img/Zrzut%20ekranu%202026-11-28%20222149.png)
+
+### 3. Widok dla osoby pracującej
+Automatyczna symulacja pierwszej emerytury (netto i brutto) z podsumowaniem zgromadzonych środków, planowanego roku przejścia na emeryturę oraz podpiętych produktów II (OFE) i III filaru (PPK, IKE).
+
+![Ekran mEmerytury dla osoby pracującej](showcase_img/Zrzut%20ekranu%202026-11-28%20221733.png)
+
+### 4. Widok dla emeryta
+Podgląd aktualnie pobieranej emerytury (netto i brutto), daty kolejnej wypłaty z ZUS, przycisku włączenia alertu o przelewie oraz dodatkowych oszczędności z III filaru.
+
+![Ekran mEmerytury dla emerytki](showcase_img/Zrzut%20ekranu%202026-11-28%20221657.png)
+
+### 5. Silne uwierzytelnianie — potwierdzanie tożsamości
+Każde udostępnienie danych i dodanie produktu wymaga potwierdzenia tożsamości przez Face ID / biometrię lub PIN mObywatela.
+
+![Ekran potwierdzania tożsamości Face ID lub PIN](showcase_img/Zrzut%20ekranu%202026-11-28%20221914.png)
+
+### 6. Przejście do serwisu instytucji i dodanie produktu II/III filaru
+Po weryfikacji tożsamości użytkownik przechodzi do serwisu wybranej instytucji prowadzącej dany filar (np. PPK, IKE, IKZE, OIPE, OFE), aby potwierdzić udostępnienie stanu rachunku i dodać produkt do mEmerytury.
+
+![Ekran udostępnienia danych i przejścia do serwisu firmy prowadzącej filar](showcase_img/Zrzut%20ekranu%202026-11-28%20221939.png)
+
+### 7. Powiadomienie o usłudze mEmerytura i dodatkowych filarach
+Pełnoekranowy komunikat edukacyjny informujący obywatela o usłudze **mEmerytura** oraz możliwościach budowania dodatkowych oszczędności w II i III filarze.
+
+![Powiadomienie o funkcji mEmerytura i filarach emerytalnych](showcase_img/Zrzut%20ekranu%202026-11-28%20221745.png)
+
+---
+
 ## Silnik kalkulacji I filaru
 
 Kalkulator ([serwer/persony.py](serwer/persony.py) oraz [mockup/app.js](mockup/app.js)) jest niezależny od warstwy interfejsu — zmiana parametrów osoby automatycznie dostosowuje ekran zgody, etykiety oraz wzór obliczeń.
@@ -110,6 +149,7 @@ mobywatel-emerytury/
 │   ├── index.html        # Makieta iPhone, widoki Usługi, Zgoda, mEmerytura, SCA, Autoryzacja, Powiadomienie
 │   ├── style.css         # Styl i przejścia oparte na wzorcu mobywatel-ai
 │   └── app.js            # Logika interfejsu, stany ekranów i kalkulacja w czasie rzeczywistym
+├── showcase_img/         # Zrzuty ekranu prototypu osadzone w README.md
 ├── Dockerfile
 ├── docker-compose.yml
 └── .env.example
