@@ -5,6 +5,7 @@ const STATE = {
   persony: {},
   katalog: { II: [], III: [] },
   stala: { min_brutto: 1978.49, min_netto: 1800.43 },
+  staticMode: false,
   activePersonaId: 'marta',
   consented: {},
   alerts: {},
@@ -41,7 +42,7 @@ function bruttoNaNetto(brutto) {
   return Math.max(0, Math.round((brutto - zdrowotna - pit) * 100) / 100);
 }
 
-function obliczEmeryture(p, plecCalc, ofe, f3) {
+function obliczEmeryture(p, plecCalc, ofe, f3, ignoreOverride = false) {
   const plec = (plecCalc === 'K' || plecCalc === 'M') ? plecCalc : (p.plec || 'K');
   const system = p.system_filar1 || (p.poza_zus ? 'mundurowy' : 'zus');
   const wiekTeraz = Number(p.wiek || 30);
@@ -49,9 +50,9 @@ function obliczEmeryture(p, plecCalc, ofe, f3) {
   const pensja = Number(p.wynagrodzenie_brutto || 6500);
 
   let wiekDocelowy = WIEK_EMERYTALNY[plec];
-  if (p.wiek_emerytalny_override != null) {
+  if (!ignoreOverride && p.wiek_emerytalny_override != null) {
     wiekDocelowy = Number(p.wiek_emerytalny_override);
-  } else if (system === 'mundurowy') {
+  } else if (!ignoreOverride && system === 'mundurowy') {
     wiekDocelowy = wiekTeraz + Math.max(0, Math.round(25 - stazTeraz));
   }
 
@@ -920,10 +921,144 @@ function renderChat(chips = [], loading = false) {
   });
 }
 
+/* Lokalny tryb Asystenta (port 1:1 z serwer/agent.py -> odpowiedz_demo) dla hostingu statycznego np. GitHub Pages */
+function odpowiedzDemoLocal(userText, p, ofe, produktyDodane, alertAktywny) {
+  const q = String(userText || '').toLowerCase();
+  const hasAny = (keys) => keys.some((k) => q.includes(k));
+  const typ = p.typ;
+
+  if (hasAny(['krus', 'rolnik', 'rolnic'])) {
+    return {
+      reply: 'Rolnicy, ich małżonkowie i domownicy podlegają pod **KRUS** (Kasa Rolniczego Ubezpieczenia Społecznego), odrębny od ZUS fundusz emerytalno-rentowy dotowany z budżetu państwa.',
+      chips: ['Jakie organy działają poza ZUS?', 'Kto ma emeryturę pomostową?']
+    };
+  }
+
+  if (hasAny(['sędz', 'sedz', 'prokurat', 'spoczynk'])) {
+    return {
+      reply: 'Sędziowie i prokuratorzy przechodzą w tzw. **stan spoczynku** (poza ZUS), zachowując uposażenie wynoszące standardowo **75%** ostatniego wynagrodzenia zasadniczego i dodatku za wysługę lat.',
+      chips: ['Jakie służby obsługuje ZER MSWiA?', 'Jak działa WBE (MON)?']
+    };
+  }
+
+  if (hasAny(['wojsk', 'żołnierz', 'zolnierz', 'wbe', 'mon', 'więzien', 'wiezien', 'besw', 'policj', 'zer', 'mswia', 'mundur', 'straż', 'straz'])) {
+    return {
+      reply: 'Służby mundurowe korzystają z zaopatrzenia emerytalnego z budżetu państwa poza ZUS: **ZER MSWiA** obsługuje Policję, PSP, SG, SOP, ABW, AW, CBA, Służbę Celno-Skarbową i Straż Marszałkowską; **WBE (MON)** — żołnierzy zawodowych, SKW i SWW; **BESW** — Służbę Więzienną.',
+      chips: ['Jakie grupy są uprzywilejowane w ZUS?', 'Jak działa KRUS i stan spoczynku?']
+    };
+  }
+
+  if (hasAny(['górni', 'gorni', 'kopalni', 'pod ziemi'])) {
+    return {
+      reply: 'Emerytury górnicze obsługują wyspecjalizowane wydziały **ZUS**. Praca górnicza pod ziemią daje prawo do emerytury **bez względu na wiek** po **25 latach** takiej pracy (lub w wieku 50/55 lat przy odpowiednim stażu) oraz korzystne przeliczniki.',
+      chips: ['Kto ma emeryturę pomostową?', 'Jak działają świadczenia nauczycieli?']
+    };
+  }
+
+  if (hasAny(['pomostow', 'nauczyc', 'kompensac', 'mama 4', 'twórc', 'tworc', 'artyst', 'uprzywilej', 'wcześniejsz', 'wczesniejsz', 'organy', 'poza zus'])) {
+    return {
+      reply: 'W ramach **ZUS** wcześniejsze ścieżki mają: **górnicy** (25 lat pod ziemią), zawody z **emeryturą pomostową** (55 K / 60 M), **nauczyciele** (świadczenie kompensacyjne po 30 latach, w tym 20 przy tablicy), twórcy i program **Mama 4+**. Poza ZUS działają **ZER MSWiA**, **WBE (MON)**, **BESW**, **KRUS** oraz **stan spoczynku** sędziów i prokuratorów.',
+      chips: ['Porównaj kalkulację 60 i 65 lat', 'Jak działają filary II i III?']
+    };
+  }
+
+  if (hasAny(['kobiet', 'mężczyzn', 'mezczyzn', 'porówn', 'porown', '60', '65', 'kalkul', 'estym', 'szacow', 'wiek', 'kiedy', 'ile'])) {
+    if (typ === 'pracujacy') {
+      const k = obliczEmeryture(p, 'K', ofe, produktyDodane, true);
+      const m = obliczEmeryture(p, 'M', ofe, produktyDodane, true);
+      const uwaga = p.uprzywilejowana_uwaga ? ` Dodatkowo uwzględniono uprawnienie szczególne: **${p.uprzywilejowana_uwaga}**.` : '';
+      return {
+        reply:
+          `Dla Twojego obecnego wieku (**${p.wiek} lat**) szacowana pierwsza emerytura wynosi:\n` +
+          `• **Kobieta (60 lat, rok ${k.rokPrzejscia})**: **${fmtZl(k.netto)} netto** (${fmtZl(k.brutto)} brutto)\n` +
+          `• **Mężczyzna (65 lat, rok ${m.rokPrzejscia})**: **${fmtZl(m.netto)} netto** (${fmtZl(m.brutto)} brutto).${uwaga}`,
+        chips: ['Kto ma wcześniejszą emeryturę?', 'Jak działają filary II i III?', 'Zasady emerytury minimalnej']
+      };
+    }
+    if (typ === 'emeryt') {
+      return {
+        reply: 'Powszechny wiek emerytalny w Polsce to **60 lat dla kobiet** i **65 lat dla mężczyzn**. Osiągnęłaś już wiek emerytalny i pobierasz świadczenie z ZUS.',
+        chips: ['Kiedy kolejna wypłata?', 'Jakie są filary II i III?']
+      };
+    }
+    return {
+      reply: `Masz obecnie **${p.wiek} lat** i nie odnotowano jeszcze składek w ZUS. Powszechny wiek emerytalny to **60 lat (kobiety)** oraz **65 lat (mężczyźni)**.`,
+      chips: ['Kto ma wcześniejszą emeryturę?', 'Czym jest emerytura minimalna?']
+    };
+  }
+
+  if (hasAny(['wypłat', 'wyplat', 'alert', 'powiadom'])) {
+    if (typ === 'emeryt') {
+      const e = p.emerytura_biezaca;
+      const stanA = alertAktywny ? 'Alert o przelewie jest już włączony.' : 'Możesz jednym kliknięciem włączyć alert na głównym kafelku.';
+      return {
+        reply: `Twoja aktualna emerytura wynosi **${fmtZl(e.kwota_netto)} netto** (${fmtZl(e.kwota_brutto)} brutto). Najbliższa wypłata z ZUS wpłynie **${e.nastepna_wyplata}**. ${stanA}`,
+        chips: ['Jak dodać produkt z III filaru?', 'Zasady emerytury minimalnej']
+      };
+    }
+    return {
+      reply: 'Alerty terminu wypłaty emerytury są dostępne dla osób pobierających świadczenie.',
+      chips: ['Porównaj kalkulację 60 i 65 lat', 'Jak działają filary II i III?']
+    };
+  }
+
+  if (hasAny(['filar', 'ike', 'ikze', 'oipe', 'ppk', 'ppe', 'ofe', 'produkt', 'dodać', 'dodac'])) {
+    if (!produktyDodane || produktyDodane.length === 0) {
+      return {
+        reply: 'Obecnie w mEmeryturze widoczny jest wyłącznie I filar. Możesz dodać produkty z **II filaru (OFE)** oraz **III filaru (IKE, IKZE, OIPE, PPK, PPE)** przyciskiem **Dodaj produkt**, aby mieć pełny podgląd oszczędności.',
+        chips: ['Porównaj kalkulację 60 i 65 lat', 'Czym jest OIPE?']
+      };
+    }
+    const sumaF3 = produktyDodane.reduce((acc, x) => acc + Number(x.saldo || 0), 0);
+    return {
+      reply: `W mEmeryturze możesz połączyć **Filar II (OFE)** oraz **Filar III (IKE, IKZE, OIPE, PPK, PPE)** przyciskiem **Dodaj produkt**. Aktualnie w III filarze masz **${produktyDodane.length}** produkty o łącznym saldzie **${fmtZl(sumaF3)}**.`,
+      chips: ['Porównaj kalkulację 60 i 65 lat', 'Czym jest OIPE?']
+    };
+  }
+
+  if (hasAny(['minimaln', 'najniższ', 'najnizsz', '2026'])) {
+    return {
+      reply: `Od 1 marca 2026 r. emerytura minimalna wynosi **${fmtZl(STATE.stala.min_brutto)} brutto** (ok. **${fmtZl(STATE.stala.min_netto)} netto**). Wymaga wieku emerytalnego (60 K / 65 M) oraz stażu **20 lat (kobiety)** lub **25 lat (mężczyźni)**.`,
+      chips: ['Kto ma wcześniejszą emeryturę?', 'Jak działają filary II i III?']
+    };
+  }
+
+  if (typ === 'pracujacy') {
+    const w = obliczEmeryture(p, p.plec || 'K', ofe, produktyDodane, false);
+    return {
+      reply: `Cześć ${p.imie}. Przy obecnym wieku **${p.wiek} lat** Twoja szacowana pierwsza emerytura (${p.organ}, wiek przejścia: ${w.wiekDocelowy} lat) to **${fmtZl(w.netto)} netto** (${fmtZl(w.brutto)} brutto). W czym mogę pomóc?`,
+      chips: ['Sprawdź mój wiek emerytalny', 'Kto ma wcześniejszą emeryturę?', 'Jak działają filary II i III?']
+    };
+  }
+  if (typ === 'emeryt') {
+    const e = p.emerytura_biezaca;
+    return {
+      reply: `Dzień dobry ${p.imie}. Twoja aktualna emerytura to **${fmtZl(e.kwota_netto)} netto**, a najbliższy przelew z ZUS zaplanowano na **${e.nastepna_wyplata}**.`,
+      chips: ['Kiedy kolejna wypłata?', 'Jak dodać produkt z III filaru?']
+    };
+  }
+  return {
+    reply: `Cześć ${p.imie}. Nie odnotowano jeszcze składek na Twoim koncie ZUS. Mogę wyjaśnić zasady wieku emerytalnego, organy poza ZUS oraz dodatkowe filary.`,
+    chips: ['Jaki jest wiek emerytalny w Polsce?', 'Kto ma wcześniejszą emeryturę?']
+  };
+}
+
 async function sendAiMessage(text, hiddenUser = false) {
   const p = currentPersona();
+  const ofe = getPersonaOfe(p);
+  const produkty = getPersonaFilar3(p);
+  const alertAktywny = !!STATE.alerts[p.id];
   STATE.chatHistory.push({ role: 'user', content: text, hidden: hiddenUser });
   renderChat([], true);
+
+  if (STATE.staticMode) {
+    setTimeout(() => {
+      const data = odpowiedzDemoLocal(text, p, ofe, produkty, alertAktywny);
+      STATE.chatHistory.push({ role: 'assistant', content: data.reply });
+      renderChat(data.chips || [], false);
+    }, 220);
+    return;
+  }
 
   try {
     const res = await fetch('/api/agent', {
@@ -932,23 +1067,43 @@ async function sendAiMessage(text, hiddenUser = false) {
       body: JSON.stringify({
         persona: p.id,
         messages: STATE.chatHistory.map((m) => ({ role: m.role, content: m.content })),
-        produkty: getPersonaFilar3(p),
-        alert_aktywny: !!STATE.alerts[p.id]
+        produkty,
+        alert_aktywny: alertAktywny
       })
     });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
     STATE.chatHistory.push({ role: 'assistant', content: data.reply });
     renderChat(data.chips || [], false);
   } catch (err) {
-    STATE.chatHistory.push({ role: 'assistant', content: 'Nie udało się połączyć z serwerem asystenta.' });
-    renderChat([], false);
+    const data = odpowiedzDemoLocal(text, p, ofe, produkty, alertAktywny);
+    STATE.chatHistory.push({ role: 'assistant', content: data.reply });
+    renderChat(data.chips || [], false);
   }
+}
+
+async function loadBootstrapData() {
+  const preferStatic = window.location.hostname.endsWith('.github.io') || window.location.protocol === 'file:';
+  if (!preferStatic) {
+    try {
+      const res = await fetch('/api/bootstrap');
+      const ct = (res.headers.get('content-type') || '').toLowerCase();
+      if (res.ok && ct.includes('application/json')) {
+        STATE.staticMode = false;
+        return await res.json();
+      }
+    } catch (_) {}
+  }
+
+  STATE.staticMode = true;
+  const res = await fetch('bootstrap.json');
+  if (!res.ok) throw new Error('Nie udało się załadować danych demonstracyjnych.');
+  return await res.json();
 }
 
 /* --- Inicjalizacja --- */
 async function init() {
-  const res = await fetch('/api/bootstrap');
-  const data = await res.json();
+  const data = await loadBootstrapData();
   STATE.persony = data.persony;
   STATE.katalog = data.katalog;
   STATE.stala = data.stala;

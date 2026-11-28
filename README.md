@@ -2,6 +2,8 @@
 
 Klikalny prototyp nowej usługi **mEmerytura** w aplikacji mObywatel (kategoria *Opłaty i podatki*), opracowany w ramach **mObywatel Challenge**.
 
+**[Otwórz klikalne demo online (GitHub Pages)](https://speecter.github.io/mobywatel-emerytury/)**
+
 Celem projektu jest udostępnienie obywatelom prostego, spójnego widoku przyszłej lub bieżącej emerytury oraz zintegrowanego podglądu wszystkich trzech filarów systemu emerytalnego w Polsce w jednym miejscu na telefonie.
 
 > [!NOTE]
@@ -54,9 +56,15 @@ Przełączane w menu górnym (`Usługi ⌄` / `mEmerytura ⌄`):
 
 ## Uruchomienie
 
-Serwer opiera się wyłącznie na bibliotece standardowej Pythona (nie wymaga `pip install`).
+### Demo online (GitHub Pages)
+
+Statyczna wersja prototypu (z pełnym kalkulatorem, wszystkimi profilami i lokalnym Asystentem mEmerytura) jest automatycznie budowana i publikowana przez GitHub Actions ([.github/workflows/pages.yml](.github/workflows/pages.yml)):
+
+- **https://speecter.github.io/mobywatel-emerytury/**
 
 ### Lokalnie (Python 3.9+)
+
+Serwer opiera się wyłącznie na bibliotece standardowej Pythona (nie wymaga `pip install`).
 
 ```bash
 cd mobywatel-emerytury
@@ -91,10 +99,13 @@ W kontenerze Docker dla modelu uruchomionego na hoście użyj adresu `http://hos
 
 ```text
 mobywatel-emerytury/
+├── .github/workflows/
+│   └── pages.yml         # Automatyczny build i publikacja demo na GitHub Pages
 ├── serwer/
 │   ├── server.py         # Serwer HTTP (ThreadingHTTPServer) i REST API (/api/bootstrap, /api/agent, /api/health)
 │   ├── persony.py        # Profile demonstracyjne, katalog II/III filaru i silnik kalkulacji I–III filaru
-│   └── agent.py          # Asystent mEmerytura (tryb lokalny + API zgodne z OpenAI)
+│   ├── agent.py          # Asystent mEmerytura (tryb lokalny + API zgodne z OpenAI)
+│   └── build_pages.py    # Generator statycznej paczki dla GitHub Pages (_site/ + bootstrap.json)
 ├── mockup/
 │   ├── index.html        # Makieta iPhone, widoki Usługi, Zgoda, mEmerytura, SCA, Autoryzacja, Powiadomienie
 │   ├── style.css         # Styl i przejścia oparte na wzorcu mobywatel-ai
